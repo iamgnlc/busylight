@@ -1,0 +1,3 @@
+Flask==3.1.3
+gunicorn==27.0.1
+rpi_ws281x==5.0.0

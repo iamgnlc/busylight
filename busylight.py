@@ -169,12 +169,9 @@ def cleanup():
     stop_blink()
     turn_off()
     save_state()
-    sys.exit(0)
 
 
-atexit.register(save_state)
-signal.signal(signal.SIGINT, cleanup)
-signal.signal(signal.SIGTERM, cleanup)
+atexit.register(cleanup)
 
 # =====================
 # FLASK APP
@@ -323,6 +320,13 @@ def init_app():
             start_blink()
 
 
+def handle_signal(signum, frame):
+    cleanup()
+    sys.exit(0)
+
+
 if __name__ == "__main__":
+    signal.signal(signal.SIGINT, handle_signal)
+    signal.signal(signal.SIGTERM, handle_signal)
     init_app()
     app.run(host="0.0.0.0", port=5000, threaded=True, use_reloader=False)
