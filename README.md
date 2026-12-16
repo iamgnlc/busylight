@@ -13,6 +13,21 @@ python3 -m venv venv
 The server listens on `0.0.0.0:5000`. Gunicorn uses one worker with four
 threads, because the LED strip must be controlled by one process only.
 
+### Run on boot with systemd
+
+```bash
+sudo cp busylight.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now busylight
+sudo systemctl status busylight
+```
+
+View logs:
+
+```bash
+journalctl -u busylight -f
+```
+
 ## Run in Development:
 
 ```bash
